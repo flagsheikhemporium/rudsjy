@@ -1,0 +1,69 @@
+{
+  "name": "@flashyfinancial/wdk-policy-guard",
+  "version": "0.3.0",
+  "description": "A spending-policy layer for wallets built on Tether's WDK (or any wallet SDK): grade a transfer against a per-agent envelope \u2014 kind, chain, asset and destination allowlists, a per-transaction cap, a daily cap, an auto-approve ceiling \u2014 before it signs. ALLOW, ESCALATE or DENY, with a reason.",
+  "type": "module",
+  "publishConfig": {
+    "access": "public"
+  },
+  "main": "./src/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./src/index.js"
+    },
+    "./adapters/wdk": {
+      "types": "./dist/adapters/wdk.d.ts",
+      "default": "./src/adapters/wdk.js"
+    }
+  },
+  "scripts": {
+    "test": "node --test test/adapters.wdk.test.mjs test/conformance.test.mjs test/docs-figures.test.mjs test/invariants.test.mjs test/manifest.test.mjs test/package-scope.test.mjs test/policy.test.mjs test/record.test.mjs test/strike.test.mjs test/test-script.test.mjs test/vendor-invariants.test.mjs test/workflow-pins.test.mjs",
+    "manifest": "node src/manifest.js --write",
+    "conformance": "node conformance/build.mjs",
+    "conformance:check": "node conformance/build.mjs --check",
+    "check": "node src/manifest.js --check",
+    "invariants": "node vendor-invariants.mjs check .",
+    "version": "npm run manifest && git add wdk-policy-guard.manifest.json",
+    "build:types": "tsc -p tsconfig.json",
+    "test:types": "npm run build:types && tsc -p test-types/tsconfig.json",
+    "prepublishOnly": "npm run build:types"
+  },
+  "keywords": [
+    "wdk",
+    "tether",
+    "wallet",
+    "policy",
+    "guardrails",
+    "agent",
+    "spending-limits",
+    "crypto",
+    "web3"
+  ],
+  "author": "Flashy Labs",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AgenteLabs/wdk-policy-guard.git"
+  },
+  "homepage": "https://github.com/AgenteLabs/wdk-policy-guard#readme",
+  "bugs": {
+    "url": "https://github.com/AgenteLabs/wdk-policy-guard/issues"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.0"
+  },
+  "files": [
+    "src",
+    "dist",
+    "conformance",
+    "examples",
+    "LICENSE",
+    "README.md",
+    "CHANGELOG.md"
+  ]
+}
